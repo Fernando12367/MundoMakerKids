@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${isEdicao} ? 'Editar Atividade | Mundo MakerKids' : 'Nova Atividade | Mundo MakerKids'">Atividade Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .admin-wrap { padding: 40px 0; max-width: 800px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #1E3A34; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; font-family: inherit; }
+        .form-group textarea { height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-salvar { background: #1E3A34; color: #F3F1E4; padding: 12px 24px; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .btn-cancelar { background: #ccc; color: #333; padding: 12px 24px; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; text-decoration: none; display: inline-block; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('admin')}"></div>
+
+<main class="wrap admin-wrap">
+    <h1 th:text="${isEdicao} ? 'Editar Atividade' : 'Nova Atividade'">Atividade</h1>
+    <p>Preencha os campos abaixo para salvar a atividade no sistema.</p>
+
+    <form th:action="${isEdicao} ? @{/admin/atividades/editar/{id}(id=${atividade.id})} : @{/admin/atividades}" th:object="${atividade}" method="post">
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" th:field="*{titulo}" required>
+            </div>
+            <div class="form-group">
+                <label for="slug">Slug (URL amigável, ex: amarelinha)</label>
+                <input type="text" id="slug" th:field="*{slug}" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="descricao">Descrição Curta</label>
+            <textarea id="descricao" th:field="*{descricao}" required></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="disciplina">Disciplina (código)</label>
+                <input type="text" id="disciplina" th:field="*{disciplina}" placeholder="ex: m, p, f" required>
+            </div>
+            <div class="form-group">
+                <label for="disciplinaLabel">Nome da Disciplina</label>
+                <input type="text" id="disciplinaLabel" th:field="*{disciplinaLabel}" placeholder="ex: Matemática" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="conceito">Conceito Principal</label>
+                <input type="text" id="conceito" th:field="*{conceito}" placeholder="ex: Sequenciamento" required>
+            </div>
+            <div class="form-group">
+                <label for="tempoMinutos">Tempo (minutos)</label>
+                <input type="number" id="tempoMinutos" th:field="*{tempoMinutos}" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="idade">Faixa Etária</label>
+                <input type="text" id="idade" th:field="*{idade}" placeholder="ex: 6 a 8 anos" required>
+            </div>
+            <div class="form-group">
+                <label for="espaco">Espaço Necessário</label>
+                <input type="text" id="espaco" th:field="*{espaco}" placeholder="ex: Pátio ou sala" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="objetivo">Objetivo de Aprendizagem</label>
+            <textarea id="objetivo" th:field="*{objetivo}" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="passosHtml">Passo a Passo (HTML das tags ol/li)</label>
+            <textarea id="passosHtml" th:field="*{passosHtml}" style="height: 150px;" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="dica">Dica para o Professor</label>
+            <textarea id="dica" th:field="*{dica}"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="materiaisHtml">Materiais (HTML das tags ul/li)</label>
+            <textarea id="materiaisHtml" th:field="*{materiaisHtml}" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="conceitoDescricao">Descrição do Conceito de Computação</label>
+            <textarea id="conceitoDescricao" th:field="*{conceitoDescricao}" required></textarea>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit" class="btn-salvar">Salvar Atividade</button>
+            <a th:href="@{/admin/atividades}" class="btn-cancelar">Cancelar</a>
+        </div>
+
+    </form>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciar Atividades | Mundo MakerKids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .admin-wrap { padding: 40px 0; }
+        .admin-nav { display: flex; gap: 16px; margin-bottom: 24px; }
+        .admin-nav a { padding: 8px 16px; background: #e0e0e0; border-radius: 4px; text-decoration: none; color: #333; font-weight: bold; }
+        .admin-nav a.active { background: #1E3A34; color: #F3F1E4; }
+        .btn-novo { display: inline-block; padding: 10px 20px; background: #1E3A34; color: #F3F1E4; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 20px; }
+        .tabela-admin { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .tabela-admin th, .tabela-admin td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eee; font-size: 15px; }
+        .tabela-admin th { background-color: #1E3A34; color: #F3F1E4; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
+        .tabela-admin tr:hover { background-color: #f8f9fa; }
+        .acoes-btns { display: flex; gap: 8px; }
+        .btn-acao { padding: 6px 12px; font-size: 13px; border-radius: 4px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; }
+        .btn-editar { background: #ffc107; color: #333; }
+        .btn-excluir { background: #dc3545; color: #fff; }
+        .btn-ver { background: #17a2b8; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header('admin')}"></div>
+
+<main class="wrap admin-wrap">
+    <h1>Painel Administrativo</h1>
+    <div class="admin-nav">
+        <a th:href="@{/admin/atividades}" class="active">Gerenciar Atividades</a>
+        <a th:href="@{/admin/avaliacoes}">Painel de Avaliações</a>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2>Lista de Atividades</h2>
+        <a th:href="@{/admin/atividades/novo}" class="btn-novo">+ Nova Atividade</a>
+    </div>
+    <p>Gerencie, edite ou remova as atividades cadastradas no sistema.</p>
+
+    <table class="tabela-admin">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Slug</th>
+            <th>Disciplina</th>
+            <th>Tempo</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="atv : ${atividades}">
+            <td th:text="${atv.id}">1</td>
+            <td><strong th:text="${atv.titulo}">Título</strong></td>
+            <td th:text="${atv.slug}">slug</td>
+            <td th:text="${atv.disciplinaLabel}">Matemática</td>
+            <td th:text="${atv.tempoLabel}">25 min</td>
+            <td>
+                <div class="acoes-btns">
+                    <a th:href="@{/atividades/{slug}(slug=${atv.slug})}" target="_blank" class="btn-acao btn-ver">Ver</a>
+                    <a th:href="@{/admin/atividades/editar/{id}(id=${atv.id})}" class="btn-acao btn-editar">Editar</a>
+                    <form th:action="@{/admin/atividades/excluir/{id}(id=${atv.id})}" method="post" onsubmit="return confirm('Tem certeza que deseja excluir esta atividade?');" style="display:inline;">
+                        <button type="submit" class="btn-acao btn-excluir">Excluir</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(atividades)}">
+            <td colspan="6" style="text-align: center; color: #666; padding: 32px;">Nenhuma atividade cadastrada.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

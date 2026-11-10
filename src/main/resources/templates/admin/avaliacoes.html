@@ -10,6 +10,9 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <style>
         .admin-wrap { padding: 40px 0; }
+        .admin-nav { display: flex; gap: 16px; margin-bottom: 24px; }
+        .admin-nav a { padding: 8px 16px; background: #e0e0e0; border-radius: 4px; text-decoration: none; color: #333; font-weight: bold; }
+        .admin-nav a.active { background: #1E3A34; color: #F3F1E4; }
         .tabela-admin { width: 100%; border-collapse: collapse; margin-top: 24px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .tabela-admin th, .tabela-admin td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eee; font-size: 15px; }
         .tabela-admin th { background-color: #1E3A34; color: #F3F1E4; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
@@ -23,7 +26,13 @@
 <div th:replace="~{fragments/header :: header('admin')}"></div>
 
 <main class="wrap admin-wrap">
-    <h1>Painel de Avaliações</h1>
+    <h1>Painel Administrativo</h1>
+    <div class="admin-nav">
+        <a th:href="@{/admin/atividades}">Gerenciar Atividades</a>
+        <a th:href="@{/admin/avaliacoes}" class="active">Painel de Avaliações</a>
+    </div>
+
+    <h2>Respostas de Avaliação</h2>
     <p>Respostas enviadas pelos professores após a aplicação das atividades em sala de aula.</p>
 
     <table class="tabela-admin">
