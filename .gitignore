@@ -37,3 +37,7 @@ HELP.md
 ### OS specific ###
 .DS_Store
 Thumbs.db
+
+### Segredos ###
+.env
+.env.*
