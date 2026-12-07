@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS public.avaliacoes (
     q1              VARCHAR(255),
     q2              VARCHAR(255),
     q3              VARCHAR(255),
+    comentario      TEXT,
+    tipo_comentario VARCHAR(20),
     data_envio      TIMESTAMP(6)
 );
 

@@ -19,6 +19,12 @@
         .tabela-admin tr:hover { background-color: #f8f9fa; }
         .tag-sim { display: inline-block; padding: 2px 8px; border-radius: 4px; background-color: #e8f5e9; color: #2e7d32; font-weight: bold; }
         .tag-nao { display: inline-block; padding: 2px 8px; border-radius: 4px; background-color: #ffebee; color: #c62828; font-weight: bold; }
+        .tag-tipo { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        .tag-sugestao { background-color: #e6ecfb; color: #2b5bd7; }
+        .tag-critica { background-color: #ffebee; color: #c62828; }
+        .tag-elogio { background-color: #e8f5e9; color: #2e7d32; }
+        .col-coment { white-space: pre-line; word-break: break-word; min-width: 240px; }
+        .tabela-wrap { overflow-x: auto; }
     </style>
 </head>
 <body>
@@ -35,6 +41,7 @@
     <h2>Respostas de Avaliação</h2>
     <p>Respostas enviadas pelos professores após a aplicação das atividades em sala de aula.</p>
 
+    <div class="tabela-wrap">
     <table class="tabela-admin">
         <thead>
         <tr>
@@ -45,6 +52,8 @@
             <th>Q1 (Engajamento)</th>
             <th>Q2 (Tempo)</th>
             <th>Q3 (Fixação)</th>
+            <th>Tipo</th>
+            <th>Comentário</th>
         </tr>
         </thead>
         <tbody>
@@ -56,12 +65,18 @@
             <td><span th:text="${a.q1}" th:class="${a.q1 == 'sim' ? 'tag-sim' : 'tag-nao'}">sim</span></td>
             <td><span th:text="${a.q2}" th:class="${a.q2 == 'sim' ? 'tag-sim' : 'tag-nao'}">sim</span></td>
             <td><span th:text="${a.q3}" th:class="${a.q3 == 'sim' ? 'tag-sim' : 'tag-nao'}">sim</span></td>
+            <td>
+                <span th:if="${a.comentario != null}" th:text="${a.tipoComentarioLabel}" th:class="'tag-tipo tag-' + ${a.tipoComentario}">Sugestão</span>
+                <span th:if="${a.comentario == null}">—</span>
+            </td>
+            <td class="col-coment" th:text="${a.comentario != null} ? ${a.comentario} : '—'">—</td>
         </tr>
         <tr th:if="${#lists.isEmpty(avaliacoes)}">
-            <td colspan="7" style="text-align: center; color: #666; padding: 32px;">Nenhuma avaliação registrada até o momento.</td>
+            <td colspan="9" style="text-align: center; color: #666; padding: 32px;">Nenhuma avaliação registrada até o momento.</td>
         </tr>
         </tbody>
     </table>
+    </div>
 </main>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
