@@ -55,6 +55,13 @@
       var btn  = form.querySelector('button[type=submit]');
       btn.disabled = true;
 
+      var comentario = form.querySelector('textarea[name=comentario]');
+      if (comentario && comentario.value.trim()) {
+        dados.comentario = comentario.value.trim();
+        var tipo = form.querySelector('input[name=tipo]:checked');
+        if (tipo) dados.tipo = tipo.value;
+      }
+
       var params = new URLSearchParams(dados);
       fetch('/avaliacao/' + slug, {
         method: 'POST',

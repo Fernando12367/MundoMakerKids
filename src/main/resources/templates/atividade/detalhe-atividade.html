@@ -9,6 +9,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .coment { border-top: 1px solid var(--linha); padding-top: 20px; }
+        .coment h3 { font-size: 1.05rem; margin-bottom: 12px; }
+        .coment textarea { display: block; width: 100%; min-height: 110px; margin-top: 14px; resize: vertical; font: 1rem var(--corpo); color: var(--texto); padding: 11px 14px; border: 1.5px solid var(--linha); border-radius: 6px; background: var(--branco); transition: border-color .15s; }
+        .coment textarea:focus { border-color: var(--lousa); }
+        .coment .mudo { font-size: .92rem; }
+        .coment p.mudo { margin-top: 6px; }
+    </style>
 </head>
 <body>
 
@@ -73,6 +81,16 @@
             <fieldset class="q"><legend>Os alunos demonstraram engajamento durante a dinâmica?</legend><div class="yn"><label><input type="radio" name="q1" value="sim"><span>Sim</span></label><label><input type="radio" name="q1" value="nao"><span>Não</span></label></div></fieldset>
             <fieldset class="q"><legend>O tempo estimado sugerido foi condizente com a realidade da aula?</legend><div class="yn"><label><input type="radio" name="q2" value="sim"><span>Sim</span></label><label><input type="radio" name="q2" value="nao"><span>Não</span></label></div></fieldset>
             <fieldset class="q"><legend>A atividade ajudou a fixar o conteúdo da disciplina?</legend><div class="yn"><label><input type="radio" name="q3" value="sim"><span>Sim</span></label><label><input type="radio" name="q3" value="nao"><span>Não</span></label></div></fieldset>
+            <div class="coment">
+                <h3 id="coment-t">Quer deixar uma sugestão, crítica ou elogio? <span class="mudo">(opcional)</span></h3>
+                <div class="yn" role="radiogroup" aria-labelledby="coment-t">
+                    <label><input type="radio" name="tipo" value="sugestao" checked><span>Sugestão</span></label>
+                    <label><input type="radio" name="tipo" value="critica"><span>Crítica</span></label>
+                    <label><input type="radio" name="tipo" value="elogio"><span>Elogio</span></label>
+                </div>
+                <textarea name="comentario" rows="4" maxlength="1000" aria-labelledby="coment-t"></textarea>
+                <p class="mudo">Não informe dados pessoais de alunos.</p>
+            </div>
             <button class="btn" type="submit">Enviar avaliação</button>
             <p class="msg" id="msg" role="status"></p>
         </form>

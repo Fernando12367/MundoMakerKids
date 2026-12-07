@@ -13,11 +13,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import java.util.Set;
 
 @Controller
 public class SiteController {
 
     private static final Logger log = LoggerFactory.getLogger(SiteController.class);
+
+    private static final Set<String> TIPOS_COMENTARIO = Set.of("sugestao", "critica", "elogio");
+    private static final int MAX_COMENTARIO = 1000;
 
     private final AtividadeRepository atividadeRepository;
     private final AvaliacaoRepository avaliacaoRepository;
@@ -63,8 +67,20 @@ public class SiteController {
                     .body(Map.of("erro", "Responda as quatro perguntas para enviar."));
         }
 
+        // Comentário opcional (sugestão, crítica ou elogio)
+        String comentario = form.getComentario() == null ? "" : form.getComentario().trim();
+        if (comentario.length() > MAX_COMENTARIO) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("erro", "O comentário pode ter no máximo " + MAX_COMENTARIO + " caracteres."));
+        }
+
         // Converte o formulário recebido na entidade JPA e salva no banco de dados
         Avaliacao avaliacao = new Avaliacao(slug, form.getQ0(), form.getQ1(), form.getQ2(), form.getQ3());
+        if (!comentario.isEmpty()) {
+            String tipo = form.getTipo() == null ? "" : form.getTipo().trim().toLowerCase();
+            avaliacao.setComentario(comentario);
+            avaliacao.setTipoComentario(TIPOS_COMENTARIO.contains(tipo) ? tipo : "sugestao");
+        }
         avaliacaoRepository.save(avaliacao);
 
         log.info("Avaliação gravada com sucesso — atividade={} q0={} q1={} q2={} q3={}",

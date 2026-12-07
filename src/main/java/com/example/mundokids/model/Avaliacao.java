@@ -17,6 +17,14 @@ public class Avaliacao {
     private String q2;
     private String q3;
 
+    // Mensagem opcional deixada junto com a avaliacao
+    @Column(columnDefinition = "TEXT")
+    private String comentario;
+
+    // "sugestao", "critica" ou "elogio" (so existe quando ha comentario)
+    @Column(length = 20)
+    private String tipoComentario;
+
     private LocalDateTime dataEnvio;
 
     public Avaliacao() {}
@@ -47,6 +55,22 @@ public class Avaliacao {
 
     public String getQ3() { return q3; }
     public void setQ3(String q3) { this.q3 = q3; }
+
+    public String getComentario() { return comentario; }
+    public void setComentario(String comentario) { this.comentario = comentario; }
+
+    public String getTipoComentario() { return tipoComentario; }
+    public void setTipoComentario(String tipoComentario) { this.tipoComentario = tipoComentario; }
+
+    public String getTipoComentarioLabel() {
+        if (tipoComentario == null) return "";
+        return switch (tipoComentario) {
+            case "sugestao" -> "Sugestão";
+            case "critica" -> "Crítica";
+            case "elogio" -> "Elogio";
+            default -> "";
+        };
+    }
 
     public LocalDateTime getDataEnvio() { return dataEnvio; }
     public void setDataEnvio(LocalDateTime dataEnvio) { this.dataEnvio = dataEnvio; }
