@@ -70,6 +70,8 @@ public class AdminController {
         atividade.setDica(atividadeDetalhes.getDica());
         atividade.setMateriaisHtml(atividadeDetalhes.getMateriaisHtml());
         atividade.setConceitoDescricao(atividadeDetalhes.getConceitoDescricao());
+        atividade.setImagemUrl(atividadeDetalhes.getImagemUrl());
+        atividade.setVideoUrl(atividadeDetalhes.getVideoUrl());
 
         atividadeRepository.save(atividade);
         return "redirect:/admin/atividades";

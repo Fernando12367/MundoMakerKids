@@ -10,6 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <style>
+        .ativ-midia { margin-bottom: 32px; border: 1.5px solid var(--linha); border-radius: var(--raio); overflow: hidden; background: var(--branco); box-shadow: var(--sombra); max-width: 40em; }
+        .ativ-midia img { width: 100%; max-height: 420px; object-fit: cover; }
+        .ativ-video { margin-bottom: 36px; border: 1.5px solid var(--linha); border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); max-width: 40em; aspect-ratio: 16 / 9; background: #000; }
+        .ativ-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+        @media print { .ativ-video { display: none !important; } }
         .coment { border-top: 1px solid var(--linha); padding-top: 20px; }
         .coment h3 { font-size: 1.05rem; margin-bottom: 12px; }
         .coment textarea { display: block; width: 100%; min-height: 110px; margin-top: 14px; resize: vertical; font: 1rem var(--corpo); color: var(--texto); padding: 11px 14px; border: 1.5px solid var(--linha); border-radius: 6px; background: var(--branco); transition: border-color .15s; }
@@ -44,6 +49,18 @@
 
     <div class="layout">
         <div>
+            <div class="ativ-midia" th:if="${atividade.imagemUrl != null and !#strings.isEmpty(atividade.imagemUrl)}">
+                <img th:src="${#strings.startsWith(atividade.imagemUrl, 'http')} ? ${atividade.imagemUrl} : @{${atividade.imagemUrl}}"
+                     th:alt="'Ilustração da atividade ' + ${atividade.titulo}">
+            </div>
+
+            <div class="ativ-video" th:if="${atividade.videoEmbedUrl != null}">
+                <iframe th:src="${atividade.videoEmbedUrl}"
+                        th:title="'Vídeo demonstrativo: ' + ${atividade.titulo}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+
             <section>
                 <h2>Objetivo de aprendizagem</h2>
                 <p th:utext="${atividade.objetivo}"></p>

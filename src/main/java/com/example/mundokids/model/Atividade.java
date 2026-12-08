@@ -41,6 +41,12 @@ public class Atividade {
     @Column(columnDefinition = "TEXT")
     private String conceitoDescricao;
 
+    @Column(columnDefinition = "TEXT")
+    private String imagemUrl;
+
+    @Column(columnDefinition = "TEXT")
+    private String videoUrl;
+
     public Atividade() {}
 
     public Long getId() { return id; }
@@ -89,4 +95,36 @@ public class Atividade {
 
     public String getConceitoDescricao() { return conceitoDescricao; }
     public void setConceitoDescricao(String conceitoDescricao) { this.conceitoDescricao = conceitoDescricao; }
+
+    public String getImagemUrl() { return imagemUrl; }
+    public void setImagemUrl(String imagemUrl) { this.imagemUrl = imagemUrl; }
+
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
+
+    public String getVideoEmbedUrl() {
+        if (videoUrl == null || videoUrl.isBlank()) {
+            return null;
+        }
+        String url = videoUrl.trim();
+        if (url.contains("youtube.com/watch?v=")) {
+            String id = url.substring(url.indexOf("v=") + 2);
+            int amp = id.indexOf('&');
+            if (amp != -1) id = id.substring(0, amp);
+            return "https://www.youtube.com/embed/" + id;
+        }
+        if (url.contains("youtu.be/")) {
+            String id = url.substring(url.indexOf("youtu.be/") + 9);
+            int q = id.indexOf('?');
+            if (q != -1) id = id.substring(0, q);
+            return "https://www.youtube.com/embed/" + id;
+        }
+        if (url.contains("youtube.com/shorts/")) {
+            String id = url.substring(url.indexOf("shorts/") + 7);
+            int q = id.indexOf('?');
+            if (q != -1) id = id.substring(0, q);
+            return "https://www.youtube.com/embed/" + id;
+        }
+        return url;
+    }
 }
